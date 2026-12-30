@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#78927b">
+<title>Barakah Family 🌿</title>
+<style>
+:root{--green:#78927b;--deep:#45634d;--cream:#fbf8ef;--pale:#e9efe5;--gold:#d6b878;--ink:#34443a;--muted:#718074;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#dfe9dc,#f8f4e7);padding:22px 18px 18px;border-bottom:1px solid #d7e1d3}
+.wrap{max-width:850px;margin:auto}h1{font-size:27px;margin:0;color:var(--deep)}.sub{color:var(--muted);margin-top:4px;font-size:14px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:14px 12px;max-width:850px;margin:auto}
+.tab{border:0;border-radius:20px;padding:10px 16px;background:#e7ece2;color:var(--deep);font-weight:600;white-space:nowrap;cursor:pointer}.tab.active{background:var(--green);color:white}
+main{max-width:850px;margin:auto;padding:0 14px 30px}.panel{background:white;border:1px solid #e6e8dc;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 4px 16px #52664a0b}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f1f5ed;border-radius:14px;padding:13px;text-align:center}.stat strong{font-size:22px;color:var(--deep);display:block}.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0}.date{font-size:13px;color:var(--muted)}.progress{height:10px;background:#edf0e8;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;background:linear-gradient(90deg,#78927b,#b4c99e);width:0%;transition:.25s}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0e9}.task:last-child{border-bottom:0}.check{width:25px;height:25px;border:2px solid #b7c5b4;border-radius:8px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;background:white}.check.done{background:var(--green);border-color:var(--green);color:white}.taskname{flex:1}.taskname small{display:block;color:var(--muted);font-size:12px}.task.completed .taskname{text-decoration:line-through;color:#9aa59a}
+button,input,select{font:inherit}button{cursor:pointer}.addrow{display:flex;gap:8px;margin-top:12px}.addrow input{min-width:0;flex:1;border:1px solid #dce3d7;border-radius:10px;padding:10px;background:#fff}.primary{border:0;background:var(--deep);color:white;border-radius:10px;padding:10px 14px}.soft{border:0;background:#e8eee4;color:var(--deep);border-radius:10px;padding:8px 11px}.smallbtn{border:0;background:transparent;color:#a3afa0;padding:4px 8px}
+.family-scene{height:210px;border-radius:16px;overflow:hidden;background:linear-gradient(#dcecf0 0 60%,#d4e2c7 60%);position:relative;display:flex;align-items:end;justify-content:center;padding-bottom:14px}
+.sun{position:absolute;right:22px;top:20px;width:38px;height:38px;border-radius:50%;background:#f4d995;box-shadow:0 0 25px #f4d99580}
+.house{font-size:68px;filter:drop-shadow(0 3px 2px #53664b20);z-index:1}.trees{position:absolute;bottom:10px;left:8%;font-size:34px}.tree2{position:absolute;bottom:8px;right:9%;font-size:40px}.family{position:absolute;bottom:12px;z-index:2;font-size:28px}
+.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.dayname,.day{font-size:12px;padding:8px 2px;border-radius:8px}.dayname{color:var(--muted)}.day{background:#f3f5ef;min-height:32px}.day.today{outline:2px solid var(--green)}.day.good{background:#dbe9d4;color:#34543b;font-weight:bold}
+.note{background:#fff7df;border-radius:12px;padding:12px;font-size:13px;color:#75613a}.empty{color:var(--muted);font-size:13px;padding:10px 0}
+footer{text-align:center;color:#8a9788;font-size:12px;padding:20px}
+@media(max-width:480px){h1{font-size:23px}.stats{gap:6px}.stat{padding:10px 4px}.stat strong{font-size:19px}.panel{padding:14px}.family-scene{height:185px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🌿 Barakah Family</h1><div class="sub">প্রতিদিনের ছোট ভালো কাজ, সুন্দর জীবনের দিকে এক ধাপ</div></div></header>
+<nav class="tabs">
+<button class="tab active" data-page="today">আজকের রুটিন</button>
+<button class="tab" data-page="month">মাসিক অগ্রগতি</button>
+<button class="tab" data-page="family">আমার পরিবার 🌱</button>
+<button class="tab" data-page="manage">রুটিন সাজাই</button>
+</nav>
+<main id="app"></main>
+<footer>ধীরে ধীরে এগিয়ে যাও—প্রতিদিন নতুন করে শুরু করার সুযোগ আছে। 🌸</footer>
+<script>
+const defaults=[
+ {name:"ফজরের নামাজ",cat:"ইবাদত"},{name:"পাঁচ ওয়াক্ত নামাজ",cat:"ইবাদত"},{name:"কুরআন তিলাওয়াত",cat:"ইবাদত"},
+ {name:"সকালের / সন্ধ্যার যিকর",cat:"ইবাদত"},{name:"আজকের একটি আমল",cat:"ইবাদত"},
+ {name:"সন্তানদের সঙ্গে ভালোবাসায় সময়",cat:"মাতৃত্ব"},{name:"সন্তানদের প্রতি বিরক্ত না হয়ে ধৈর্য রাখা",cat:"মাতৃত্ব"},
+ {name:"নিজের জন্য একটু সময়",cat:"নিজের যত্ন"},{name:"পর্যাপ্ত পানি পান",cat:"নিজের যত্ন"},{name:"রাতের রুটিন ও কৃতজ্ঞতা",cat:"নিজের যত্ন"}
+];
+let tasks=JSON.parse(localStorage.getItem("bf_tasks")||"null")||defaults;
+let marks=JSON.parse(localStorage.getItem("bf_marks")||"{}");
+let page="today";const app=document.getElementById("app");
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const key=todayKey();
+function save(){localStorage.setItem("bf_tasks",JSON.stringify(tasks));localStorage.setItem("bf_marks",JSON.stringify(marks));}
+function doneFor(k){return tasks.filter((_,i)=>marks[k]?.includes(i)).length}
+function pct(k){return tasks.length?Math.round(doneFor(k)/tasks.length*100):0}
+function totalDays(){return Object.keys(marks).filter(k=>marks[k]?.length).length}
+function growth(){let n=Object.values(marks).reduce((a,b)=>a+(b?.length||0),0);return Math.min(6,Math.floor(n/5))}
+function taskList(k,editable=false){return tasks.map((t,i)=>{let d=marks[k]?.includes(i);return `<div class="task ${d?'completed':''}"><button class="check ${d?'done':''}" onclick="toggle(${i},'${k}')">${d?'✓':''}</button><div class="taskname">${esc(t.name)}<small>${esc(t.cat||'নিজের লক্ষ্য')}</small></div>${editable?`<button class="smallbtn" onclick="removeTask(${i})">✕</button>`:''}</div>`}).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.toggle=(i,k)=>{marks[k]??=[];marks[k].includes(i)?marks[k]=marks[k].filter(x=>x!==i):marks[k].push(i);save();render()}
+window.removeTask=i=>{tasks.splice(i,1);marks={};save();render()}
+window.addTask=()=>{let input=document.getElementById("newtask"),cat=document.getElementById("newcat");if(input.value.trim()){tasks.push({name:input.value.trim(),cat:cat.value});save();render()}}
+function render(){
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+if(page==="today"){app.innerHTML=`<div class="panel"><div class="flex"><div><h2>আজকের ছোট ছোট পদক্ষেপ 🌸</h2><div class="date">${new Date().toLocaleDateString('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div></div><strong>${pct(key)}%</strong></div><div class="progress"><div class="bar" style="width:${pct(key)}%"></div></div><div class="stats"><div class="stat"><strong>${doneFor(key)}/${tasks.length}</strong><span>সম্পন্ন টাস্ক</span></div><div class="stat"><strong>${pct(key)}%</strong><span>আজকের অগ্রগতি</span></div><div class="stat"><strong>${growth()}</strong><span>পরিবারের স্তর</span></div></div></div><div class="panel"><h2>আজকের রুটিন</h2>${taskList(key)}<div class="note">🌷 কোনো কাজ বাদ পড়লে নিজেকে দোষ দিও না। যতটুকু পারো, সেটুকুই আজকের অর্জন।</div></div>`}
+if(page==="month"){let now=new Date(),y=now.getFullYear(),m=now.getMonth(),days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();let cells=Array.from({length:first},()=>'<div></div>').join("");for(let d=1;d<=days;d++){let k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,p=pct(k);cells+=`<div class="day ${d===now.getDate()?'today':''} ${p>=70?'good':''}" title="${p}%">${d}<br>${p?`✓`:''}</div>`}let monthKeys=Object.keys(marks).filter(k=>k.startsWith(`${y}-${String(m+1).padStart(2,'0')}`));let sum=monthKeys.reduce((a,k)=>a+pct(k),0),avg=monthKeys.length?Math.round(sum/monthKeys.length):0;app.innerHTML=`<div class="panel"><h2>📅 ${now.toLocaleDateString('bn-BD',{month:'long',year:'numeric'})}</h2><div class="stats"><div class="stat"><strong>${avg}%</strong><span>মাসের গড় অগ্রগতি</span></div><div class="stat"><strong>${monthKeys.length}</strong><span>রুটিন করা দিন</span></div><div class="stat"><strong>${monthKeys.filter(k=>pct(k)>=70).length}</strong><span>ভালো অগ্রগতির দিন</span></div></div><div class="progress"><div class="bar" style="width:${avg}%"></div></div><div class="monthgrid">${['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'].map(x=>`<div class="dayname">${x}</div>`).join('')}${cells}</div><p class="date">সবুজ দিন = ৭০% বা তার বেশি কাজ সম্পন্ন। দিনগুলোর ওপর চাপ দিয়ে নয়, নিজের অগ্রগতি বুঝতে এই ক্যালেন্ডার।</p></div>`}
+if(page==="family"){let g=growth(),homes=['🏕️','🏡','🏠','🏡🌷','🏡🌳','🏡🌳🌼','🏘️🌳🌸'];let families=['👩‍👧‍👦','👨‍👩‍👧‍👦','👨‍👩‍👧‍👦'];app.innerHTML=`<div class="panel"><h2>আমার Barakah Family 🌿</h2><p class="date">প্রতি ৫টি সম্পন্ন টাস্কে তোমার জগতে নতুন কিছু যোগ হবে।</p><div class="family-scene"><div class="sun"></div><div class="trees">🌳🌷</div><div class="tree2">🌲🌼</div><div class="house">${homes[g]}</div><div class="family">${families[Math.min(2,g)]}</div></div><div class="stats" style="margin-top:14px"><div class="stat"><strong>${Object.values(marks).reduce((a,b)=>a+(b?.length||0),0)}</strong><span>মোট ভালো কাজ</span></div><div class="stat"><strong>${g+1}/7</strong><span>বৃদ্ধির স্তর</span></div><div class="stat"><strong>${totalDays()}</strong><span>চেষ্টা করা দিন</span></div></div><div class="progress"><div class="bar" style="width:${g/6*100}%"></div></div><p>🌱 ${g===0?'প্রথম বীজ রোপণ করো—একটি ছোট কাজ দিয়েই শুরু।':g<3?'তোমার বাগানে নতুন গাছ গজাচ্ছে। প্রতিদিনের চেষ্টায় এগিয়ে যাও!':g<5?'তোমার বাড়ি ও বাগান আরও সুন্দর হচ্ছে।': 'তোমার ছোট ছোট চেষ্টায় একটি সুন্দর পরিবার ও সবুজ জগৎ গড়ে উঠেছে!'}</p></div>`}
+if(page==="manage"){app.innerHTML=`<div class="panel"><h2>নিজের রুটিন সাজাই ✍️</h2><p class="date">যে অভ্যাসগুলো তোমার জীবনের সঙ্গে মানানসই, সেগুলো যোগ করো।</p>${taskList(key,true)}<div class="addrow"><input id="newtask" placeholder="নতুন টাস্ক লিখো…"><select id="newcat"><option>ইবাদত</option><option>মাতৃত্ব</option><option>নিজের যত্ন</option><option>ঘর ও পরিবার</option><option>অন্যান্য</option></select><button class="primary" onclick="addTask()">যোগ +</button></div><p class="date">টাস্ক পরিবর্তন করলে আগের মার্কগুলো রিসেট হবে, যাতে নতুন তালিকার হিসাব ঠিক থাকে।</p><button class="soft" onclick="if(confirm('ডিফল্ট রুটিন ফিরিয়ে আনবে?')){tasks=JSON.parse('${JSON.stringify(defaults).replace(/'/g,"\\'")}');marks={};save();render()}">ডিফল্ট রুটিন ফিরিয়ে আনো</button></div>`}
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});render();
+</script>
+</body></html>
